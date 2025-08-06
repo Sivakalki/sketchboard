@@ -1,0 +1,14 @@
+package models
+
+import (
+	"gorm.io/gorm"
+)
+
+type User struct{
+	gorm.Model
+	Username string  `gorm:"uniqueIndex;not null"`
+	Email string	`gorm:"uniqueIndex;not null"`
+	Password string   `gorm:"not null"`
+	Role string      `gorm:"not null;default:'user'"`
+	Ideas  []Idea `gorm:"foreignKey:AuthorID"`    // creating one to many relationship
+}
